@@ -1,0 +1,6 @@
+rootProject.name = 'OrderManager'
+
+include 'Orders'
+include 'Payment'
+include 'Shipping'
+include 'Notifications'
