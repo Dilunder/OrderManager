@@ -19,13 +19,8 @@ public class OrderService implements IOrderService {
 
     @Override
     public Order createOrder(Order order) {
-        log.info("Create new order");
-
-        if (order == null) {
-            System.out.println("Order can't be null");
-            return new Order();
-        }
         orders.add(order);
+        log.info("Create new order");
         kafkaTemplate.send("new_orders", order);
         return order;
     }

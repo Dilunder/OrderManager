@@ -21,13 +21,11 @@ public class KafkaNotificationConfig {
     private String bootstrapServers;
 
     @Bean
-    public ConsumerFactory<String, Shipping> consumerNotificationsFactory() {
+    public ConsumerFactory<String, Shipping> notificationConsumerFactory() {
         Map<String, Object> config = new HashMap<>();
         config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         config.put(ConsumerConfig.GROUP_ID_CONFIG, "notification-group");
         config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
-        config.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-        config.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
 
         return new DefaultKafkaConsumerFactory<>(
                 config,
@@ -36,9 +34,9 @@ public class KafkaNotificationConfig {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, Shipping> kafkaListenerNotificationsContainerFactory() {
+    public ConcurrentKafkaListenerContainerFactory<String, Shipping> notificationKafkaListenerContainerFactory() {
         ConcurrentKafkaListenerContainerFactory<String, Shipping> factory = new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(consumerNotificationsFactory());
+        factory.setConsumerFactory(notificationConsumerFactory());
         return factory;
     }
 }

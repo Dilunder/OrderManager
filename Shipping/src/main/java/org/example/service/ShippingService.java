@@ -14,7 +14,7 @@ public class ShippingService {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    @KafkaListener(topics = "payed_orders", groupId = "shipping_group")
+    @KafkaListener(topics = "payed_orders", groupId = "shipping_group", containerFactory = "shippingKafkaListenerContainerFactory")
     public void processShipping(Payment payment) {
         try {
             Thread.sleep(2000);

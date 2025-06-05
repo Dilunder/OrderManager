@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class NotificationService {
 
-    @KafkaListener(topics = "sent_orders", groupId = "notification_group")
+    @KafkaListener(topics = "sent_orders", groupId = "notification_group", containerFactory = "notificationKafkaListenerContainerFactory")
     public void sendNotification(Shipping shipping) {
         Notification notification = new Notification(
                 shipping.getOrderId(),

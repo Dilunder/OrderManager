@@ -24,15 +24,11 @@ public class KafkaConfigurator {
     private String bootstrapServers;
 
     @Bean
-    public ConsumerFactory<String, Order> orderConsumerPaymentFactory() {
+    public ConsumerFactory<String, Order> paymentConsumerFactory() {
         Map<String, Object> config = new HashMap<>();
         config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         config.put(ConsumerConfig.GROUP_ID_CONFIG, "payment-group");
         config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
-        config.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-        config.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
-        config.put(JsonDeserializer.VALUE_DEFAULT_TYPE, "org.example.Order");
-        config.put(JsonDeserializer.TYPE_MAPPINGS, "order:org.example.Order");
 
         return new DefaultKafkaConsumerFactory<>(
                 config,
@@ -41,9 +37,9 @@ public class KafkaConfigurator {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, Order> kafkaListenerPaymentContainerFactory() {
+    public ConcurrentKafkaListenerContainerFactory<String, Order> paymentKafkaListenerContainerFactory() {
         ConcurrentKafkaListenerContainerFactory<String, Order> factory = new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(orderConsumerPaymentFactory());
+        factory.setConsumerFactory(paymentConsumerFactory());
         return factory;
     }
 

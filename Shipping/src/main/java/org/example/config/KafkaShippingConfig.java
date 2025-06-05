@@ -23,16 +23,14 @@ public class KafkaShippingConfig {
     @Value(value = "${spring.kafka.bootstrap-servers}")
     private String bootstrapServers;
 
-    // Конфигурация consumer для Payment
     @Bean
-    public ConsumerFactory<String, Payment> consumerShippingFactory() {
+    public ConsumerFactory<String, Payment> shippingConsumerFactory() {
         Map<String, Object> config = new HashMap<>();
         config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         config.put(ConsumerConfig.GROUP_ID_CONFIG, "shipping-group");
         config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         config.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
         config.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
-        config.put(JsonDeserializer.VALUE_DEFAULT_TYPE, "org.example.Payment");
 
         return new DefaultKafkaConsumerFactory<>(
                 config,
@@ -41,13 +39,12 @@ public class KafkaShippingConfig {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, Payment> kafkaListenerShippingContainerFactory() {
+    public ConcurrentKafkaListenerContainerFactory<String, Payment> shippingKafkaListenerContainerFactory() {
         ConcurrentKafkaListenerContainerFactory<String, Payment> factory = new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(consumerShippingFactory());
+        factory.setConsumerFactory(shippingConsumerFactory());
         return factory;
     }
 
-    // Новая конфигурация producer для Shipping
     @Bean
     public ProducerFactory<String, Shipping> shippingProducerFactory() {
         Map<String, Object> config = new HashMap<>();

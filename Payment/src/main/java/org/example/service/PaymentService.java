@@ -17,7 +17,7 @@ public class PaymentService {
         this.paymentConverter = paymentConverter;
     }
 
-    @KafkaListener(topics = "new_orders", groupId = "payment_group")
+    @KafkaListener(topics = "new_orders", groupId = "payment_group", containerFactory = "paymentKafkaListenerContainerFactory")
     public void transferOrders(Order order) {
         try {
             System.out.println("Received order: " + order);
