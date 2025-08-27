@@ -1,0 +1,55 @@
+openapi: 3.0.1
+info:
+  description: API for sample application
+  title: Sample API
+  version: 1.0.0
+servers:
+- description: Local server
+  url: http://localhost:8080
+paths:
+  /api/users:
+    get:
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: OK
+      summary: Get all users
+      tags:
+      - Users
+      x-accepts: application/json
+    post:
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: CREATED
+      summary: Add User
+      tags:
+      - Users
+      x-accepts: application/json
+components:
+  schemas:
+    User:
+      example:
+        id: 0
+        email: email
+        username: username
+      properties:
+        id:
+          format: int64
+          type: integer
+        username:
+          type: string
+        email:
+          format: email
+          type: string
+      required:
+      - email
+      - username
+      type: object
+

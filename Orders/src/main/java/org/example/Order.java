@@ -1,5 +1,6 @@
 package org.example;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,6 +21,7 @@ public class Order implements Serializable {
     @Enumerated(EnumType.STRING)
     private Status status = Status.CREATED;
     private int quantity;
+    @Schema(description = "unique identificator price", example = "1000")
     private BigDecimal price;
 
     public void validateStatus(Status orderStatus, Status... currentStatuses){
