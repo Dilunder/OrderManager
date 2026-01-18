@@ -25,20 +25,21 @@ public class UserController {
         return userService.saveUser(user);
     }
 
-    @GetMapping("/token")
+    @PostMapping("/token")
     public String getToken(@RequestBody AuthRequest userDto){
+        System.out.println(userService.generateToken(userDto.name()));
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(userDto.name(), userDto.password()));
+
         if (authentication.isAuthenticated()) {
             return userService.generateToken(userDto.name());
         } else {
-            throw new RuntimeException();
+            throw new RuntimeException("неверные учетные данные");
         }
     }
 
     @GetMapping("/validToken")
-    public String validateToken(@RequestParam String token){
-        userService.validateToken(token);
-        return "token is valid";
+    public boolean validateToken(@RequestParam String token){
+        return userService.validateToken(token);
     }
 }

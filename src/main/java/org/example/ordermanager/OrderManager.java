@@ -1,15 +1,8 @@
 package org.example.ordermanager;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
 public class OrderManager {
-
     public static void main(String[] args) {
-        SpringApplication.run(OrderManager.class, args);
+        System.out.println("OrderManager module (no Spring Boot here, just main class).");
     }
-
 }
-
-// ямлики

@@ -1,3 +1,4 @@
+/*
 package org.example.util;
 
 import io.jsonwebtoken.Jwts;
@@ -13,7 +14,7 @@ import java.util.Map;
 
 @Component
 public class JwtUtil {
-    @Value("8dc131ad05a46e036a18ece0c2a1d48d0bda62a97421639ac1b7642172730630")
+    @Value("${jwt.secret}")
     private String jwtSecret;
 
     public void validateToken(String jwtToken){
@@ -40,3 +41,4 @@ public class JwtUtil {
                 .compact();
     }
 }
+*/

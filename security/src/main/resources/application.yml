@@ -1,6 +1,13 @@
 server:
   port: 8089
 
+logging:
+  level:
+    org:
+    springframework:
+      security: DEBUG
+      web: DEBUG
+
 spring:
   application:
     name: security-service
@@ -28,3 +35,5 @@ eureka:
     prefer-ip-address: true
     instance-id: "${spring.application.name}:${server.port}"  # теперь server.port задан
 
+jwt:
+  secret: 8dc131ad05a46e036a18ece0c2a1d48d0bda62a97421639ac1b7642172730630
